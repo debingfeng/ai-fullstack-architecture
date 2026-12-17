@@ -8,64 +8,46 @@ A structured learning and practice roadmap for frontend engineers aspiring to be
 
 Through AI-assisted development and real-world SaaS scenarios, this project covers database architecture, backend services, frontend engineering, system design, DevOps, and AI agent engineering, with the goal of independently designing, building, deploying, and evolving SaaS products.
 
-## Learning roadmap
+The project follows a **Shopify inventory and purchasing SaaS app** from its first database schema to delivery. This repository contains guides and examples. Use a separate project for the exercises. Start with the [overview (Chinese)](./docs/00-overview.md) and track your progress on the [26-week roadmap (Chinese)](./ROADMAP.md).
 
-Build a team task management SaaS application in stages. The [roadmap (Chinese)](./ROADMAP.md) includes exercises and acceptance criteria for each stage.
+## Skills and learning roadmap
 
-| Stage | Focus | What you'll build |
+Allow 2–3 hours for setup, then spend 4–6 hours a week working from SQL fundamentals to product delivery. Use an AI agent from week one to review designs, plan tests, and reflect on results.
+
+| Weeks | Guide | What you'll demonstrate |
 | --- | --- | --- |
-| 1. Databases | Relational modeling, constraints, and indexes | A schema for workspaces, members, and tasks |
-| 2. Backend services | Authentication, authorization, and API testing | Task endpoints restricted to workspace members |
-| 3. Frontend development | Forms, request states, and error handling | A board for creating and filtering tasks |
-| 4. System design | Concurrent updates and conflict resolution | Safeguards against silently overwriting edits |
-| 5. DevOps | Continuous integration, deployment, and rollback | A repeatable release process |
-| 6. AI engineering | Tool permissions and output evaluation | A read-only assistant that summarizes tasks |
+| W01–08 | [Database and data architecture (Chinese)](./docs/01-database.md) | A multi-tenant schema, transaction and performance tests, and a first deployment |
+| W09–12 | [Backend services (Chinese)](./docs/02-backend.md) | Modular APIs with authorization and idempotency tests |
+| W13–15 | [Frontend and full-stack architecture (Chinese)](./docs/03-frontend.md) | A receiving workflow that recovers from network failures, with end-to-end tests |
+| W16–18 | [System design and distributed systems (Chinese)](./docs/04-system-design.md) | Capacity estimates, reliable jobs, and architecture decision records |
+| W19–21 | [DevOps and observability (Chinese)](./docs/05-devops.md) | Automated releases, alerts, and recovery drills |
+| W22–23 | [AI agent engineering (Chinese)](./docs/06-ai-agent.md) | Reusable prompts, regression tests, and productivity measurements |
+| W24–26 | [Shopify SaaS capstone (Chinese)](./docs/07-shopify-saas.md) | An MVP demo, platform integration results, and product hypotheses |
 
 ## Tech stack
 
-These tools are suggestions for the exercises. The repository doesn't yet include a runnable application.
+- **Frontend** · React, TypeScript, and Vite. Choose Next.js when rendering requirements justify it. Test critical workflows with Playwright.
+- **Backend and data** · NestJS with Fastify. Start with PostgreSQL 17 and parameterized SQL before introducing Prisma. Go is optional.
+- **Delivery and monitoring** · Linux, Docker Compose, CI/CD, Sentry, and OpenTelemetry.
 
-| Layer | Suggested tools |
-| --- | --- |
-| Database | PostgreSQL |
-| Backend | TypeScript, Node.js, Fastify |
-| Frontend | TypeScript, React, Vite |
-| Testing and delivery | Vitest, Docker Compose, GitHub Actions |
-| AI engineering | A model API that supports tool calling and a fixed set of regression test cases |
+## Repository structure and environment setup
 
-## Repository structure
-
-- [README.md](./README.md) and [README.en.md](./README.en.md) introduce the project in Chinese and English.
-- [ROADMAP.md (Chinese)](./ROADMAP.md) lists exercises and acceptance criteria for each stage.
-- [docs/ (Chinese)](./docs/) contains topic guides and practice notes.
-- [AGENTS.md (Chinese)](./AGENTS.md) explains how to maintain both versions of the README.
-
-## Environment setup
-
-You only need a browser to read the guides. To work locally, install Git and run the following commands.
-
-```sh
-git clone https://github.com/debingfeng/ai-fullstack-architecture.git
-cd ai-fullstack-architecture
-git status
-```
-
-Open `ROADMAP.md` to start the first stage. If you're following the suggested stack, set up PostgreSQL first, then install Node.js LTS and npm when you start building the backend and frontend. There are currently no project dependencies to install.
+- `docs/` contains the overview, seven guides, and a [shop isolation exercise (Chinese)](./docs/workspace-isolation.md).
+- `docs/environment/` covers [local development (Chinese)](./docs/environment/local.md) and [cloud deployment (Chinese)](./docs/environment/cloud.md). In phase 0, verify database persistence using macOS, Docker, and Navicat. Test your first cloud deployment in week 8.
 
 ## Practice project
 
-Start with [workspace data isolation (Chinese)](./docs/workspace-isolation.md) to design access rules for the team task management app. Create one task in each of two workspaces and verify that members can only view and edit tasks in their own workspace.
-
-The diagram shows the proposed architecture. Users can work with tasks directly or ask the AI assistant for a summary. The backend checks workspace membership in both cases.
+Shop A orders five units. The connection drops just as a staff member records the first three. How can they confirm the receipt without counting the stock twice on retry? Use this order to verify balances, stock movements, and shop isolation. Start with simulated events and test with an authorized development store from week 24 onward.
 
 ```mermaid
 flowchart LR
-    UI[Task board] -->|View and edit| API[Task service]
-    UI -->|Request summary| Agent[Summary assistant]
-    Agent -->|Read-only tool| API
-    API -->|Read and write by workspace| DB[(Task database)]
+    UI[Merchant dashboard] --> API[Authentication and shop authorization]
+    Event[Shopify events] --> Check[Validation and deduplication]
+    API --> Service[Purchasing and inventory service]
+    Check --> Service
+    Service --> DB[(Balances and stock movements)]
 ```
 
 ## Contributing
 
-Open an issue to report a problem or submit a pull request to improve an exercise or guide. Include the learning stage, why the change helps, and how you verified it. For README changes, follow the [bilingual documentation guidelines (Chinese)](./AGENTS.md), update both versions, check relative links, and preview the Mermaid diagrams.
+Open an issue or pull request to suggest an edge case or correct a guide. Include the week, reproduction steps, and verification results. Remove sensitive information. For README changes, follow the [collaboration guidelines (Chinese)](./AGENTS.md), update both languages, and check links and diagrams.

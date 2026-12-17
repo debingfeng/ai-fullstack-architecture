@@ -24,6 +24,10 @@ Allow 2–3 hours for setup, then spend 4–6 hours a week working from SQL fund
 | W22–23 | [AI agent engineering (Chinese)](./docs/06-ai-agent.md) | Reusable prompts, regression tests, and productivity measurements |
 | W24–26 | [Shopify SaaS capstone (Chinese)](./docs/07-shopify-saas.md) | An MVP demo, platform integration results, and product hypotheses |
 
+## Study routine and check-ins
+
+Plan each study week in one GitHub issue or a local journal entry. After each session, record the result, evidence, and next step. Check off a week on the roadmap only after you’ve reviewed the evidence and confirmed that you meet the criteria. Every four weeks, revisit a problem with one assumption changed. At the end of each module, prepare one piece of work to share. See the [check-in guide (Chinese)](./CHECKIN.md) for templates and tips on resuming after a break.
+
 ## Tech stack
 
 - **Frontend** · React, TypeScript, and Vite. Choose Next.js when rendering requirements justify it. Test critical workflows with Playwright.
